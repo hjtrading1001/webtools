@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Merge — Combine PDF Files Free in Your Browser</title>
+<meta name="description" content="Merge two or more PDF files into one document, set the order and download the result. Free, no upload, no watermark.">
+<link rel="canonical" href="https://hjtrading1001.github.io/webtools/tools/pdf-merge.html">
+<link rel="alternate" hreflang="en" href="https://hjtrading1001.github.io/webtools/tools/pdf-merge.html?lang=en">
+<link rel="alternate" hreflang="ko" href="https://hjtrading1001.github.io/webtools/tools/pdf-merge.html?lang=ko">
+<link rel="alternate" hreflang="x-default" href="https://hjtrading1001.github.io/webtools/tools/pdf-merge.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="PDF Merge — Combine PDF Files Free in Your Browser">
+<meta property="og:description" content="Merge two or more PDF files into one document, set the order and download the result. Free, no upload, no watermark.">
+<meta property="og:url" content="https://hjtrading1001.github.io/webtools/tools/pdf-merge.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2f4ed8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../assets/i18n.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/vendor/pdf-lib.min.js" defer></script>
+<script src="../assets/tools/pdf-merge.js" defer></script>
+</head>
+<body data-lang="en">
+<a class="skip" href="#main" data-i18n="Skip to content">Skip to content</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">&#9881;</span>
+      <span class="brand-name" data-i18n="Free Web Tools">Free Web Tools</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation" data-i18n-aria-label="Main navigation">
+      <a href="../index.html" data-i18n="All tools">All tools</a>
+      <a href="../tools/text-counter.html" data-i18n="Text">Text</a>
+      <a href="../tools/image-compressor.html" data-i18n="Images">Images</a>
+      <a href="../tools/qr-code.html" data-i18n="Generators">Generators</a>
+      <a href="../tools/percentage-calculator.html" data-i18n="Calculators">Calculators</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language" data-i18n-aria-label="Language">
+      <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-btn" data-lang-btn="ko" aria-pressed="false" lang="ko">한국어</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html" data-i18n="All tools">All tools</a> / <span data-i18n="PDF Merge">PDF Merge</span></nav>
+<h1 data-i18n="PDF Merge">PDF Merge</h1>
+<p class="lede" data-i18n="Combine contracts, scans and forms into a single PDF. Set the order, merge, and download — without uploading anything to a server.">Combine contracts, scans and forms into a single PDF. Set the order, merge, and download — without uploading anything to a server.</p>
+<div class="tool">
+
+<div class="drop" id="pm-drop" role="button" tabindex="0" aria-describedby="pm-drophint">
+  <strong data-i18n="Drop PDF files here, or click to choose">Drop PDF files here, or click to choose</strong>
+  <span id="pm-drophint" data-i18n="Two or more PDFs · merged in your browser">Two or more PDFs · merged in your browser</span>
+  <input type="file" id="pm-file" class="hidden" accept="application/pdf,.pdf" multiple>
+</div>
+
+<div class="filelist mt2" id="pm-list"></div>
+<p class="hint mt1 hidden" id="pm-empty" data-i18n="Add at least two PDF files. Use the arrows to set their order.">Add at least two PDF files. Use the arrows to set their order.</p>
+
+<div class="row mt2">
+  <button type="button" class="btn primary" id="pm-run" disabled data-i18n="Merge PDFs">Merge PDFs</button>
+  <button type="button" class="btn" id="pm-clear" disabled data-i18n="Clear list">Clear list</button>
+  <span class="spacer"></span>
+  <span class="hint" id="pm-info"></span>
+</div>
+
+<div class="panel mt2 hidden" id="pm-result">
+  <p class="result-big" id="pm-summary"></p>
+  <button type="button" class="btn primary" id="pm-download" data-i18n="Download merged PDF">Download merged PDF</button>
+</div>
+<p class="err-text mt1 hidden" id="pm-error"></p>
+
+</div>
+<section class="about">
+  <h2 data-i18n="About this tool">About this tool</h2>
+  <p data-i18n="Add the PDF files you want to combine (two or more), then use the arrows to put them in the right order. The merged document keeps every page, in the order shown in the list, and is built by a local PDF engine running in your browser.">Add the PDF files you want to combine (two or more), then use the arrows to put them in the right order. The merged document keeps every page, in the order shown in the list, and is built by a local PDF engine running in your browser.</p>
+  <p data-i18n="Password-protected PDFs cannot be opened without the password, so they are skipped with a clear message. Merging happens entirely on your device: nothing is uploaded, and the resulting file is only created when you press download.">Password-protected PDFs cannot be opened without the password, so they are skipped with a clear message. Merging happens entirely on your device: nothing is uploaded, and the resulting file is only created when you press download.</p>
+</section>
+
+<aside class="related mt2">
+  <h2 class="sec-head" data-i18n="Related tools">Related tools</h2>
+  <div class="tools-grid">
+<a class="card" href="../tools/image-compressor.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 20v-5h5"/><path d="M20 4l-6 6M4 20l6-6"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="Image Compressor">Image Compressor</p>
+    <p class="card-d" data-i18n="Shrink JPG, PNG and WebP images without losing quality.">Shrink JPG, PNG and WebP images without losing quality.</p>
+  </div>
+</a>
+<a class="card" href="../tools/image-converter.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="Image Converter">Image Converter</p>
+    <p class="card-d" data-i18n="Convert images between JPG, PNG and WebP in your browser.">Convert images between JPG, PNG and WebP in your browser.</p>
+  </div>
+</a>
+<a class="card" href="../tools/base64.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 5 12l4 8M15 4l4 8-4 8"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="Base64 Encoder &amp; Decoder">Base64 Encoder & Decoder</p>
+    <p class="card-d" data-i18n="Encode text or files to Base64 and decode them back.">Encode text or files to Base64 and decode them back.</p>
+  </div>
+</a>
+  </div>
+</aside>
+
+<!-- ADSENSE SLOT (in-page)
+     After AdSense approval, replace this comment with a responsive unit, e.g.
+     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX"
+          data-ad-slot="0000000000" data-ad-format="auto"
+          data-full-width-responsive="true"></ins>
+     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+-->
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-links">
+      <a href="../index.html" data-i18n="All tools">All tools</a>
+      <a href="../tools/text-counter.html" data-i18n="Character counter">Character counter</a>
+      <a href="../tools/image-compressor.html" data-i18n="Image compressor">Image compressor</a>
+      <a href="../tools/qr-code.html" data-i18n="QR code generator">QR code generator</a>
+      <a href="../tools/password-generator.html" data-i18n="Password generator">Password generator</a>
+      <a href="../privacy.html" data-i18n="Privacy">Privacy</a>
+    </div>
+    <p class="disclaimer" data-i18n="Free Web Tools is a free collection of browser-based utilities. Everything runs on your device — your text, images and PDFs are never uploaded. Results are provided as-is; double-check anything important. The site may show ads to cover its running costs.">Free Web Tools is a free collection of browser-based utilities. Everything runs on your device — your text, images and PDFs are never uploaded. Results are provided as-is; double-check anything important. The site may show ads to cover its running costs.</p>
+    <p class="ftr-copy">&copy; 2026 Free Web Tools &middot; <a href="../privacy.html" data-i18n="Privacy">Privacy</a></p>
+    <!-- ADSENSE SLOT (footer)
+         Replace everything inside this comment with the AdSense unit after approval, e.g.
+         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX"
+              data-ad-slot="0000000000" data-ad-format="auto"
+              data-full-width-responsive="true"></ins>
+         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+  </div>
+</footer>
+</body>
+</html>

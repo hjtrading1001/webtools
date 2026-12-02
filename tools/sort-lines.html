@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sort Lines — Alphabetical, Numeric & Random Line Sorter</title>
+<meta name="description" content="Sort lines alphabetically, numerically, by length or randomly. Remove blanks and duplicates. Free online line sorter with no uploads.">
+<link rel="canonical" href="https://hjtrading1001.github.io/webtools/tools/sort-lines.html">
+<link rel="alternate" hreflang="en" href="https://hjtrading1001.github.io/webtools/tools/sort-lines.html?lang=en">
+<link rel="alternate" hreflang="ko" href="https://hjtrading1001.github.io/webtools/tools/sort-lines.html?lang=ko">
+<link rel="alternate" hreflang="x-default" href="https://hjtrading1001.github.io/webtools/tools/sort-lines.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="Sort Lines — Alphabetical, Numeric & Random Line Sorter">
+<meta property="og:description" content="Sort lines alphabetically, numerically, by length or randomly. Remove blanks and duplicates. Free online line sorter with no uploads.">
+<meta property="og:url" content="https://hjtrading1001.github.io/webtools/tools/sort-lines.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2f4ed8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../assets/i18n.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/tools/sort-lines.js" defer></script>
+</head>
+<body data-lang="en">
+<a class="skip" href="#main" data-i18n="Skip to content">Skip to content</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">&#9881;</span>
+      <span class="brand-name" data-i18n="Free Web Tools">Free Web Tools</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation" data-i18n-aria-label="Main navigation">
+      <a href="../index.html" data-i18n="All tools">All tools</a>
+      <a href="../tools/text-counter.html" data-i18n="Text">Text</a>
+      <a href="../tools/image-compressor.html" data-i18n="Images">Images</a>
+      <a href="../tools/qr-code.html" data-i18n="Generators">Generators</a>
+      <a href="../tools/percentage-calculator.html" data-i18n="Calculators">Calculators</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language" data-i18n-aria-label="Language">
+      <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-btn" data-lang-btn="ko" aria-pressed="false" lang="ko">한국어</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html" data-i18n="All tools">All tools</a> / <span data-i18n="Sort Lines">Sort Lines</span></nav>
+<h1 data-i18n="Sort Lines">Sort Lines</h1>
+<p class="lede" data-i18n="Sort a list alphabetically, numerically, by line length or randomly — with options for case, blank lines and duplicates.">Sort a list alphabetically, numerically, by line length or randomly — with options for case, blank lines and duplicates.</p>
+<div class="tool">
+
+<div class="field">
+  <label for="sl-input" data-i18n="Lines to sort">Lines to sort</label>
+  <textarea id="sl-input" class="textarea" rows="9" spellcheck="false"
+    placeholder="One item per line…" data-i18n-placeholder="One item per line…"></textarea>
+</div>
+
+<div class="panel mt2">
+  <p class="panel-title" data-i18n="Sort by">Sort by</p>
+  <div class="grid2">
+    <div class="field">
+      <label for="sl-order" data-i18n="Order">Order</label>
+      <select id="sl-order" class="select">
+        <option value="asc" data-i18n="Ascending (A → Z)">Ascending (A → Z)</option>
+        <option value="desc" data-i18n="Descending (Z → A)">Descending (Z → A)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="sl-type" data-i18n="Method">Method</label>
+      <select id="sl-type" class="select">
+        <option value="text" data-i18n="Alphabetical">Alphabetical</option>
+        <option value="numeric" data-i18n="Numeric">Numeric</option>
+        <option value="length" data-i18n="Line length">Line length</option>
+        <option value="random" data-i18n="Random (shuffle)">Random (shuffle)</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid2 mt2">
+    <label class="check"><input type="checkbox" id="sl-ignorecase" checked> <span data-i18n="Ignore case">Ignore case</span></label>
+    <label class="check"><input type="checkbox" id="sl-trim" checked> <span data-i18n="Trim spaces around each line">Trim spaces around each line</span></label>
+    <label class="check"><input type="checkbox" id="sl-dropempty" checked> <span data-i18n="Remove empty lines">Remove empty lines</span></label>
+    <label class="check"><input type="checkbox" id="sl-dedupe"> <span data-i18n="Remove duplicates">Remove duplicates</span></label>
+  </div>
+</div>
+
+<div class="field mt2">
+  <label for="sl-output" data-i18n="Result">Result</label>
+  <textarea id="sl-output" class="textarea" rows="9" readonly spellcheck="false"></textarea>
+</div>
+<div class="row mt1">
+  <button type="button" class="btn sm" id="sl-copy" data-i18n="Copy result">Copy result</button>
+  <button type="button" class="btn sm" id="sl-download" data-i18n="Download .txt">Download .txt</button>
+  <span class="spacer"></span>
+  <span class="hint" id="sl-count"></span>
+</div>
+
+</div>
+<section class="about">
+  <h2 data-i18n="About this tool">About this tool</h2>
+  <p data-i18n="Paste your list, choose how to sort, and the result appears immediately. Alphabetical sorting uses the browser's locale-aware comparison, so accented letters and Korean characters fall in the order a reader would expect.">Paste your list, choose how to sort, and the result appears immediately. Alphabetical sorting uses the browser's locale-aware comparison, so accented letters and Korean characters fall in the order a reader would expect.</p>
+  <p data-i18n="Numeric sorting understands numbers anywhere in the line, not just at the start, so “Item 2” comes before “Item 10”. Random shuffle is useful for picking a winner or building a random order from a fixed list.">Numeric sorting understands numbers anywhere in the line, not just at the start, so “Item 2” comes before “Item 10”. Random shuffle is useful for picking a winner or building a random order from a fixed list.</p>
+</section>
+
+<aside class="related mt2">
+  <h2 class="sec-head" data-i18n="Related tools">Related tools</h2>
+  <div class="tools-grid">
+<a class="card" href="../tools/remove-duplicates.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="12" height="14" rx="2"/><path d="M16 21H6a2 2 0 0 1-2-2V7"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="Remove Duplicate Lines">Remove Duplicate Lines</p>
+    <p class="card-d" data-i18n="Delete repeated lines and keep the first occurrence.">Delete repeated lines and keep the first occurrence.</p>
+  </div>
+</a>
+<a class="card" href="../tools/trim-whitespace.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><path d="M8 7.5 20 18M8 16.5 20 6"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="Trim Whitespace">Trim Whitespace</p>
+    <p class="card-d" data-i18n="Strip extra spaces, tabs and blank lines from any text.">Strip extra spaces, tabs and blank lines from any text.</p>
+  </div>
+</a>
+<a class="card" href="../tools/text-counter.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="Character Counter">Character Counter</p>
+    <p class="card-d" data-i18n="Count characters, words, lines and reading time as you type.">Count characters, words, lines and reading time as you type.</p>
+  </div>
+</a>
+  </div>
+</aside>
+
+<!-- ADSENSE SLOT (in-page)
+     After AdSense approval, replace this comment with a responsive unit, e.g.
+     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX"
+          data-ad-slot="0000000000" data-ad-format="auto"
+          data-full-width-responsive="true"></ins>
+     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+-->
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-links">
+      <a href="../index.html" data-i18n="All tools">All tools</a>
+      <a href="../tools/text-counter.html" data-i18n="Character counter">Character counter</a>
+      <a href="../tools/image-compressor.html" data-i18n="Image compressor">Image compressor</a>
+      <a href="../tools/qr-code.html" data-i18n="QR code generator">QR code generator</a>
+      <a href="../tools/password-generator.html" data-i18n="Password generator">Password generator</a>
+      <a href="../privacy.html" data-i18n="Privacy">Privacy</a>
+    </div>
+    <p class="disclaimer" data-i18n="Free Web Tools is a free collection of browser-based utilities. Everything runs on your device — your text, images and PDFs are never uploaded. Results are provided as-is; double-check anything important. The site may show ads to cover its running costs.">Free Web Tools is a free collection of browser-based utilities. Everything runs on your device — your text, images and PDFs are never uploaded. Results are provided as-is; double-check anything important. The site may show ads to cover its running costs.</p>
+    <p class="ftr-copy">&copy; 2026 Free Web Tools &middot; <a href="../privacy.html" data-i18n="Privacy">Privacy</a></p>
+    <!-- ADSENSE SLOT (footer)
+         Replace everything inside this comment with the AdSense unit after approval, e.g.
+         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX"
+              data-ad-slot="0000000000" data-ad-format="auto"
+              data-full-width-responsive="true"></ins>
+         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+  </div>
+</footer>
+</body>
+</html>

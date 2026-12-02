@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base64 Encoder & Decoder — Text and Files</title>
+<meta name="description" content="Encode text or files to Base64 and decode Base64 back to text or a file. UTF-8 safe, URL-safe option, everything local.">
+<link rel="canonical" href="https://hjtrading1001.github.io/webtools/tools/base64.html">
+<link rel="alternate" hreflang="en" href="https://hjtrading1001.github.io/webtools/tools/base64.html?lang=en">
+<link rel="alternate" hreflang="ko" href="https://hjtrading1001.github.io/webtools/tools/base64.html?lang=ko">
+<link rel="alternate" hreflang="x-default" href="https://hjtrading1001.github.io/webtools/tools/base64.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="Base64 Encoder & Decoder — Text and Files">
+<meta property="og:description" content="Encode text or files to Base64 and decode Base64 back to text or a file. UTF-8 safe, URL-safe option, everything local.">
+<meta property="og:url" content="https://hjtrading1001.github.io/webtools/tools/base64.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2f4ed8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../assets/i18n.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/tools/base64.js" defer></script>
+</head>
+<body data-lang="en">
+<a class="skip" href="#main" data-i18n="Skip to content">Skip to content</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">&#9881;</span>
+      <span class="brand-name" data-i18n="Free Web Tools">Free Web Tools</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation" data-i18n-aria-label="Main navigation">
+      <a href="../index.html" data-i18n="All tools">All tools</a>
+      <a href="../tools/text-counter.html" data-i18n="Text">Text</a>
+      <a href="../tools/image-compressor.html" data-i18n="Images">Images</a>
+      <a href="../tools/qr-code.html" data-i18n="Generators">Generators</a>
+      <a href="../tools/percentage-calculator.html" data-i18n="Calculators">Calculators</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language" data-i18n-aria-label="Language">
+      <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-btn" data-lang-btn="ko" aria-pressed="false" lang="ko">한국어</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html" data-i18n="All tools">All tools</a> / <span data-i18n="Base64 Encoder &amp; Decoder">Base64 Encoder & Decoder</span></nav>
+<h1 data-i18n="Base64 Encoder &amp; Decoder">Base64 Encoder & Decoder</h1>
+<p class="lede" data-i18n="Convert text or any file to Base64, and turn Base64 back into readable text or a downloadable file. UTF-8 and emoji are handled correctly.">Convert text or any file to Base64, and turn Base64 back into readable text or a downloadable file. UTF-8 and emoji are handled correctly.</p>
+<div class="tool">
+
+<div class="chip-set" id="b64-tabs" role="group" aria-label="Mode" data-i18n-aria-label="Mode">
+  <button type="button" class="chip" data-mode="encode" data-i18n="Text → Base64">Text → Base64</button>
+  <button type="button" class="chip" data-mode="decode" data-i18n="Base64 → Text">Base64 → Text</button>
+  <button type="button" class="chip" data-mode="fileencode" data-i18n="File → Base64">File → Base64</button>
+  <button type="button" class="chip" data-mode="filedecode" data-i18n="Base64 → File">Base64 → File</button>
+</div>
+
+<div id="b64-text-panel" class="mt2">
+  <div class="field">
+    <label for="b64-input" id="b64-input-label" data-i18n="Text to encode">Text to encode</label>
+    <textarea id="b64-input" class="textarea" rows="7" spellcheck="false"
+      placeholder="Type or paste here…" data-i18n-placeholder="Type or paste here…"></textarea>
+  </div>
+</div>
+
+<div id="b64-file-panel" class="mt2 hidden">
+  <div class="drop" id="b64-drop" role="button" tabindex="0">
+    <strong data-i18n="Drop a file here, or click to choose">Drop a file here, or click to choose</strong>
+    <span data-i18n="Any file type · it is read locally and never uploaded">Any file type · it is read locally and never uploaded</span>
+    <input type="file" id="b64-file" class="hidden">
+  </div>
+  <p class="hint mt1" id="b64-file-info"></p>
+</div>
+
+<div class="panel mt2">
+  <div class="grid2">
+    <label class="check"><input type="checkbox" id="b64-urlsafe"> <span data-i18n="URL-safe alphabet (- and _ instead of + and /)">URL-safe alphabet (- and _ instead of + and /)</span></label>
+    <label class="check"><input type="checkbox" id="b64-prefix"> <span data-i18n="Include data URL prefix">Include data URL prefix</span></label>
+  </div>
+</div>
+
+<div class="field mt2">
+  <label for="b64-output" data-i18n="Result">Result</label>
+  <textarea id="b64-output" class="textarea" rows="7" readonly spellcheck="false"></textarea>
+</div>
+<div class="row mt1">
+  <button type="button" class="btn sm" id="b64-copy" data-i18n="Copy result">Copy result</button>
+  <button type="button" class="btn sm" id="b64-download" data-i18n="Download result">Download result</button>
+  <span class="spacer"></span>
+  <span class="hint" id="b64-note"></span>
+</div>
+<p class="err-text mt1 hidden" id="b64-error"></p>
+
+</div>
+<section class="about">
+  <h2 data-i18n="About this tool">About this tool</h2>
+  <p data-i18n="Base64 turns binary data into plain ASCII characters so it can travel inside JSON, HTML, email headers or a data URL. Text is encoded as UTF-8 first, so Korean, emoji and other non-Latin characters survive the round trip.">Base64 turns binary data into plain ASCII characters so it can travel inside JSON, HTML, email headers or a data URL. Text is encoded as UTF-8 first, so Korean, emoji and other non-Latin characters survive the round trip.</p>
+  <p data-i18n="Use the URL-safe option when the result goes into a query string or filename; it swaps “+” and “/” for “-” and “_” and drops the padding. The data URL prefix option prepends something like “data:image/png;base64,” ready to paste into CSS or HTML.">Use the URL-safe option when the result goes into a query string or filename; it swaps “+” and “/” for “-” and “_” and drops the padding. The data URL prefix option prepends something like “data:image/png;base64,” ready to paste into CSS or HTML.</p>
+</section>
+
+<aside class="related mt2">
+  <h2 class="sec-head" data-i18n="Related tools">Related tools</h2>
+  <div class="tools-grid">
+<a class="card" href="../tools/image-converter.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="Image Converter">Image Converter</p>
+    <p class="card-d" data-i18n="Convert images between JPG, PNG and WebP in your browser.">Convert images between JPG, PNG and WebP in your browser.</p>
+  </div>
+</a>
+<a class="card" href="../tools/qr-code.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h6"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="QR Code Generator">QR Code Generator</p>
+    <p class="card-d" data-i18n="Turn any link or text into a downloadable QR code.">Turn any link or text into a downloadable QR code.</p>
+  </div>
+</a>
+<a class="card" href="../tools/text-counter.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="Character Counter">Character Counter</p>
+    <p class="card-d" data-i18n="Count characters, words, lines and reading time as you type.">Count characters, words, lines and reading time as you type.</p>
+  </div>
+</a>
+  </div>
+</aside>
+
+<!-- ADSENSE SLOT (in-page)
+     After AdSense approval, replace this comment with a responsive unit, e.g.
+     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX"
+          data-ad-slot="0000000000" data-ad-format="auto"
+          data-full-width-responsive="true"></ins>
+     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+-->
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-links">
+      <a href="../index.html" data-i18n="All tools">All tools</a>
+      <a href="../tools/text-counter.html" data-i18n="Character counter">Character counter</a>
+      <a href="../tools/image-compressor.html" data-i18n="Image compressor">Image compressor</a>
+      <a href="../tools/qr-code.html" data-i18n="QR code generator">QR code generator</a>
+      <a href="../tools/password-generator.html" data-i18n="Password generator">Password generator</a>
+      <a href="../privacy.html" data-i18n="Privacy">Privacy</a>
+    </div>
+    <p class="disclaimer" data-i18n="Free Web Tools is a free collection of browser-based utilities. Everything runs on your device — your text, images and PDFs are never uploaded. Results are provided as-is; double-check anything important. The site may show ads to cover its running costs.">Free Web Tools is a free collection of browser-based utilities. Everything runs on your device — your text, images and PDFs are never uploaded. Results are provided as-is; double-check anything important. The site may show ads to cover its running costs.</p>
+    <p class="ftr-copy">&copy; 2026 Free Web Tools &middot; <a href="../privacy.html" data-i18n="Privacy">Privacy</a></p>
+    <!-- ADSENSE SLOT (footer)
+         Replace everything inside this comment with the AdSense unit after approval, e.g.
+         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX"
+              data-ad-slot="0000000000" data-ad-format="auto"
+              data-full-width-responsive="true"></ins>
+         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+  </div>
+</footer>
+</body>
+</html>

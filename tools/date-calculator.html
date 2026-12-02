@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date Calculator — Days Between Dates & Date Math</title>
+<meta name="description" content="Find the number of days between two dates, count business days, and add or subtract days, weeks, months or years from a date.">
+<link rel="canonical" href="https://hjtrading1001.github.io/webtools/tools/date-calculator.html">
+<link rel="alternate" hreflang="en" href="https://hjtrading1001.github.io/webtools/tools/date-calculator.html?lang=en">
+<link rel="alternate" hreflang="ko" href="https://hjtrading1001.github.io/webtools/tools/date-calculator.html?lang=ko">
+<link rel="alternate" hreflang="x-default" href="https://hjtrading1001.github.io/webtools/tools/date-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="Date Calculator — Days Between Dates & Date Math">
+<meta property="og:description" content="Find the number of days between two dates, count business days, and add or subtract days, weeks, months or years from a date.">
+<meta property="og:url" content="https://hjtrading1001.github.io/webtools/tools/date-calculator.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2f4ed8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../assets/i18n.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/tools/date-calculator.js" defer></script>
+</head>
+<body data-lang="en">
+<a class="skip" href="#main" data-i18n="Skip to content">Skip to content</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">&#9881;</span>
+      <span class="brand-name" data-i18n="Free Web Tools">Free Web Tools</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation" data-i18n-aria-label="Main navigation">
+      <a href="../index.html" data-i18n="All tools">All tools</a>
+      <a href="../tools/text-counter.html" data-i18n="Text">Text</a>
+      <a href="../tools/image-compressor.html" data-i18n="Images">Images</a>
+      <a href="../tools/qr-code.html" data-i18n="Generators">Generators</a>
+      <a href="../tools/percentage-calculator.html" data-i18n="Calculators">Calculators</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language" data-i18n-aria-label="Language">
+      <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-btn" data-lang-btn="ko" aria-pressed="false" lang="ko">한국어</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html" data-i18n="All tools">All tools</a> / <span data-i18n="Date Calculator">Date Calculator</span></nav>
+<h1 data-i18n="Date Calculator">Date Calculator</h1>
+<p class="lede" data-i18n="Count the days between two dates — with business days and a months-and-days breakdown — or add and subtract days, weeks, months and years from any date.">Count the days between two dates — with business days and a months-and-days breakdown — or add and subtract days, weeks, months and years from any date.</p>
+<div class="tool">
+
+<div class="panel">
+  <p class="panel-title" data-i18n="Days between two dates">Days between two dates</p>
+  <div class="grid2">
+    <div class="field">
+      <label for="dc-start" data-i18n="Start date">Start date</label>
+      <input type="date" id="dc-start" class="input">
+    </div>
+    <div class="field">
+      <label for="dc-end" data-i18n="End date">End date</label>
+      <input type="date" id="dc-end" class="input">
+    </div>
+  </div>
+  <label class="check mt2"><input type="checkbox" id="dc-inclusive"> <span data-i18n="Include the end date (count both days)">Include the end date (count both days)</span></label>
+  <div class="stats mt2">
+    <div class="stat"><p class="stat-k" data-i18n="Days">Days</p><p class="stat-v" id="dc-days">—</p></div>
+    <div class="stat"><p class="stat-k" data-i18n="Weeks">Weeks</p><p class="stat-v" id="dc-weeks">—</p></div>
+    <div class="stat"><p class="stat-k" data-i18n="Business days">Business days</p><p class="stat-v" id="dc-biz">—</p></div>
+    <div class="stat"><p class="stat-k" data-i18n="Months and days">Months and days</p><p class="stat-v" id="dc-md" style="font-size:1.05rem">—</p></div>
+  </div>
+</div>
+
+<div class="panel">
+  <p class="panel-title" data-i18n="Add or subtract time">Add or subtract time</p>
+  <div class="grid3">
+    <div class="field">
+      <label for="dc-base" data-i18n="Start date">Start date</label>
+      <input type="date" id="dc-base" class="input">
+    </div>
+    <div class="field">
+      <label for="dc-amount" data-i18n="Amount">Amount</label>
+      <input type="number" id="dc-amount" class="input mono" value="30" min="0" step="1">
+    </div>
+    <div class="field">
+      <label for="dc-unit" data-i18n="Unit">Unit</label>
+      <select id="dc-unit" class="select">
+        <option value="days" data-i18n="Days">Days</option>
+        <option value="weeks" data-i18n="Weeks">Weeks</option>
+        <option value="months" data-i18n="Months">Months</option>
+        <option value="years" data-i18n="Years">Years</option>
+        <option value="business" data-i18n="Business days">Business days</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="dc-dir" data-i18n="Direction">Direction</label>
+      <select id="dc-dir" class="select">
+        <option value="add" data-i18n="Add">Add</option>
+        <option value="sub" data-i18n="Subtract">Subtract</option>
+      </select>
+    </div>
+  </div>
+  <p class="result-big mt2" id="dc-result">—</p>
+  <p class="result-sub" id="dc-weekday"></p>
+</div>
+
+</div>
+<section class="about">
+  <h2 data-i18n="About this tool">About this tool</h2>
+  <p data-i18n="Dates are compared as calendar dates in your own time zone, so daylight-saving changes never add or remove an hour. Tick “Include the end date” when you need to count both the first and the last day, as you would for a hotel stay.">Dates are compared as calendar dates in your own time zone, so daylight-saving changes never add or remove an hour. Tick “Include the end date” when you need to count both the first and the last day, as you would for a hotel stay.</p>
+  <p data-i18n="Business days are Monday to Friday only; public holidays are not excluded. Adding months keeps the day of the month where possible and falls back to the last day of the month when it does not exist (31 January plus one month is 28 or 29 February).">Business days are Monday to Friday only; public holidays are not excluded. Adding months keeps the day of the month where possible and falls back to the last day of the month when it does not exist (31 January plus one month is 28 or 29 February).</p>
+</section>
+
+<aside class="related mt2">
+  <h2 class="sec-head" data-i18n="Related tools">Related tools</h2>
+  <div class="tools-grid">
+<a class="card" href="../tools/age-calculator.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M5 20v-7h14v7"/><path d="M12 9V6M9 9V7M15 9V7"/><path d="M4 15c2 1.5 4 1.5 6 0s4-1.5 6 0 2 1 4 0"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="Age Calculator">Age Calculator</p>
+    <p class="card-d" data-i18n="Exact age in years, months and days, plus next birthday.">Exact age in years, months and days, plus next birthday.</p>
+  </div>
+</a>
+<a class="card" href="../tools/percentage-calculator.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/><path d="M19 5 5 19"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="Percentage Calculator">Percentage Calculator</p>
+    <p class="card-d" data-i18n="Percent of, percent change and discount prices.">Percent of, percent change and discount prices.</p>
+  </div>
+</a>
+<a class="card" href="../tools/unit-converter.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v8H3z"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="Unit Converter">Unit Converter</p>
+    <p class="card-d" data-i18n="Length, weight, temperature, volume, area and speed.">Length, weight, temperature, volume, area and speed.</p>
+  </div>
+</a>
+  </div>
+</aside>
+
+<!-- ADSENSE SLOT (in-page)
+     After AdSense approval, replace this comment with a responsive unit, e.g.
+     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX"
+          data-ad-slot="0000000000" data-ad-format="auto"
+          data-full-width-responsive="true"></ins>
+     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+-->
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-links">
+      <a href="../index.html" data-i18n="All tools">All tools</a>
+      <a href="../tools/text-counter.html" data-i18n="Character counter">Character counter</a>
+      <a href="../tools/image-compressor.html" data-i18n="Image compressor">Image compressor</a>
+      <a href="../tools/qr-code.html" data-i18n="QR code generator">QR code generator</a>
+      <a href="../tools/password-generator.html" data-i18n="Password generator">Password generator</a>
+      <a href="../privacy.html" data-i18n="Privacy">Privacy</a>
+    </div>
+    <p class="disclaimer" data-i18n="Free Web Tools is a free collection of browser-based utilities. Everything runs on your device — your text, images and PDFs are never uploaded. Results are provided as-is; double-check anything important. The site may show ads to cover its running costs.">Free Web Tools is a free collection of browser-based utilities. Everything runs on your device — your text, images and PDFs are never uploaded. Results are provided as-is; double-check anything important. The site may show ads to cover its running costs.</p>
+    <p class="ftr-copy">&copy; 2026 Free Web Tools &middot; <a href="../privacy.html" data-i18n="Privacy">Privacy</a></p>
+    <!-- ADSENSE SLOT (footer)
+         Replace everything inside this comment with the AdSense unit after approval, e.g.
+         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX"
+              data-ad-slot="0000000000" data-ad-format="auto"
+              data-full-width-responsive="true"></ins>
+         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+  </div>
+</footer>
+</body>
+</html>

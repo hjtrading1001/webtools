@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Code Generator — Free, No Sign-up, Download PNG/SVG</title>
+<meta name="description" content="Create a QR code for any link or text. Choose size, colors, margin and error correction, then download PNG or SVG. Free, offline, no expiry.">
+<link rel="canonical" href="https://hjtrading1001.github.io/webtools/tools/qr-code.html">
+<link rel="alternate" hreflang="en" href="https://hjtrading1001.github.io/webtools/tools/qr-code.html?lang=en">
+<link rel="alternate" hreflang="ko" href="https://hjtrading1001.github.io/webtools/tools/qr-code.html?lang=ko">
+<link rel="alternate" hreflang="x-default" href="https://hjtrading1001.github.io/webtools/tools/qr-code.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="QR Code Generator — Free, No Sign-up, Download PNG/SVG">
+<meta property="og:description" content="Create a QR code for any link or text. Choose size, colors, margin and error correction, then download PNG or SVG. Free, offline, no expiry.">
+<meta property="og:url" content="https://hjtrading1001.github.io/webtools/tools/qr-code.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2f4ed8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../assets/i18n.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/vendor/qrcode-generator.js" defer></script>
+<script src="../assets/tools/qr-code.js" defer></script>
+</head>
+<body data-lang="en">
+<a class="skip" href="#main" data-i18n="Skip to content">Skip to content</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">&#9881;</span>
+      <span class="brand-name" data-i18n="Free Web Tools">Free Web Tools</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation" data-i18n-aria-label="Main navigation">
+      <a href="../index.html" data-i18n="All tools">All tools</a>
+      <a href="../tools/text-counter.html" data-i18n="Text">Text</a>
+      <a href="../tools/image-compressor.html" data-i18n="Images">Images</a>
+      <a href="../tools/qr-code.html" data-i18n="Generators">Generators</a>
+      <a href="../tools/percentage-calculator.html" data-i18n="Calculators">Calculators</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language" data-i18n-aria-label="Language">
+      <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-btn" data-lang-btn="ko" aria-pressed="false" lang="ko">한국어</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html" data-i18n="All tools">All tools</a> / <span data-i18n="QR Code Generator">QR Code Generator</span></nav>
+<h1 data-i18n="QR Code Generator">QR Code Generator</h1>
+<p class="lede" data-i18n="Make a QR code for a website, Wi-Fi password, phone number or any text — with your own colors, size and error correction, then download it as PNG or SVG.">Make a QR code for a website, Wi-Fi password, phone number or any text — with your own colors, size and error correction, then download it as PNG or SVG.</p>
+<div class="tool">
+
+<div class="grid2">
+  <div>
+    <div class="field">
+      <label for="qr-text" data-i18n="Text or link">Text or link</label>
+      <textarea id="qr-text" class="textarea" rows="4" spellcheck="false"
+        placeholder="https://example.com">https://example.com</textarea>
+    </div>
+    <div class="grid2 mt2">
+      <div class="field">
+        <label for="qr-ec" data-i18n="Error correction">Error correction</label>
+        <select id="qr-ec" class="select">
+          <option value="L" data-i18n="L — 7% recoverable">L — 7% recoverable</option>
+          <option value="M" selected data-i18n="M — 15% recoverable">M — 15% recoverable</option>
+          <option value="Q" data-i18n="Q — 25% recoverable">Q — 25% recoverable</option>
+          <option value="H" data-i18n="H — 30% recoverable">H — 30% recoverable</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="qr-size" data-i18n="Image size (px)">Image size (px)</label>
+        <input type="number" id="qr-size" class="input" value="360" min="96" max="2048" step="8">
+      </div>
+      <div class="field">
+        <label for="qr-fg" data-i18n="Foreground">Foreground</label>
+        <input type="color" id="qr-fg" class="input" value="#0d1526" style="padding:4px;height:44px">
+      </div>
+      <div class="field">
+        <label for="qr-bg" data-i18n="Background">Background</label>
+        <input type="color" id="qr-bg" class="input" value="#ffffff" style="padding:4px;height:44px">
+      </div>
+      <div class="field">
+        <label for="qr-margin" data-i18n="Quiet zone (modules)">Quiet zone (modules)</label>
+        <input type="number" id="qr-margin" class="input" value="4" min="0" max="12" step="1">
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="panel center">
+      <canvas id="qr-canvas" width="360" height="360" style="max-width:100%;height:auto"
+        role="img" aria-label="QR code preview" data-i18n-aria-label="QR code preview"></canvas>
+    </div>
+    <div class="row mt2">
+      <button type="button" class="btn primary" id="qr-png" data-i18n="Download PNG">Download PNG</button>
+      <button type="button" class="btn" id="qr-svg" data-i18n="Download SVG">Download SVG</button>
+    </div>
+    <p class="hint mt1" id="qr-note"></p>
+    <p class="err-text mt1 hidden" id="qr-error"></p>
+  </div>
+</div>
+
+</div>
+<section class="about">
+  <h2 data-i18n="About this tool">About this tool</h2>
+  <p data-i18n="A QR code stores your text directly inside the image, so it never expires and needs no account or tracking link. Higher error correction survives scratches and bad lighting but fits less data; M (15%) is the usual choice for links.">A QR code stores your text directly inside the image, so it never expires and needs no account or tracking link. Higher error correction survives scratches and bad lighting but fits less data; M (15%) is the usual choice for links.</p>
+  <p data-i18n="The image is generated by a small JavaScript encoder running in this page — nothing is sent to a QR service. PNG is best for printing and sharing; SVG stays sharp at any size and is ideal for posters and stickers.">The image is generated by a small JavaScript encoder running in this page — nothing is sent to a QR service. PNG is best for printing and sharing; SVG stays sharp at any size and is ideal for posters and stickers.</p>
+</section>
+
+<aside class="related mt2">
+  <h2 class="sec-head" data-i18n="Related tools">Related tools</h2>
+  <div class="tools-grid">
+<a class="card" href="../tools/password-generator.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="4.2"/><path d="M11 11l9 9M17 17l-2 2M20 20l-2 2"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="Password Generator">Password Generator</p>
+    <p class="card-d" data-i18n="Create strong random passwords with a strength meter.">Create strong random passwords with a strength meter.</p>
+  </div>
+</a>
+<a class="card" href="../tools/base64.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 5 12l4 8M15 4l4 8-4 8"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="Base64 Encoder &amp; Decoder">Base64 Encoder & Decoder</p>
+    <p class="card-d" data-i18n="Encode text or files to Base64 and decode them back.">Encode text or files to Base64 and decode them back.</p>
+  </div>
+</a>
+<a class="card" href="../tools/color-converter.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.8 0-1.6 1.2-2.4 2.7-2.4H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3z"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="Color Converter">Color Converter</p>
+    <p class="card-d" data-i18n="Pick a color and convert between HEX, RGB and HSL.">Pick a color and convert between HEX, RGB and HSL.</p>
+  </div>
+</a>
+  </div>
+</aside>
+
+<!-- ADSENSE SLOT (in-page)
+     After AdSense approval, replace this comment with a responsive unit, e.g.
+     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX"
+          data-ad-slot="0000000000" data-ad-format="auto"
+          data-full-width-responsive="true"></ins>
+     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+-->
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-links">
+      <a href="../index.html" data-i18n="All tools">All tools</a>
+      <a href="../tools/text-counter.html" data-i18n="Character counter">Character counter</a>
+      <a href="../tools/image-compressor.html" data-i18n="Image compressor">Image compressor</a>
+      <a href="../tools/qr-code.html" data-i18n="QR code generator">QR code generator</a>
+      <a href="../tools/password-generator.html" data-i18n="Password generator">Password generator</a>
+      <a href="../privacy.html" data-i18n="Privacy">Privacy</a>
+    </div>
+    <p class="disclaimer" data-i18n="Free Web Tools is a free collection of browser-based utilities. Everything runs on your device — your text, images and PDFs are never uploaded. Results are provided as-is; double-check anything important. The site may show ads to cover its running costs.">Free Web Tools is a free collection of browser-based utilities. Everything runs on your device — your text, images and PDFs are never uploaded. Results are provided as-is; double-check anything important. The site may show ads to cover its running costs.</p>
+    <p class="ftr-copy">&copy; 2026 Free Web Tools &middot; <a href="../privacy.html" data-i18n="Privacy">Privacy</a></p>
+    <!-- ADSENSE SLOT (footer)
+         Replace everything inside this comment with the AdSense unit after approval, e.g.
+         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX"
+              data-ad-slot="0000000000" data-ad-format="auto"
+              data-full-width-responsive="true"></ins>
+         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+  </div>
+</footer>
+</body>
+</html>

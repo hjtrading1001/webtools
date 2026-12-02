@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trim Whitespace — Remove Extra Spaces & Blank Lines</title>
+<meta name="description" content="Trim spaces at the start and end of every line, collapse repeated spaces, remove blank lines and convert tabs. Free online whitespace cleaner.">
+<link rel="canonical" href="https://hjtrading1001.github.io/webtools/tools/trim-whitespace.html">
+<link rel="alternate" hreflang="en" href="https://hjtrading1001.github.io/webtools/tools/trim-whitespace.html?lang=en">
+<link rel="alternate" hreflang="ko" href="https://hjtrading1001.github.io/webtools/tools/trim-whitespace.html?lang=ko">
+<link rel="alternate" hreflang="x-default" href="https://hjtrading1001.github.io/webtools/tools/trim-whitespace.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="Trim Whitespace — Remove Extra Spaces & Blank Lines">
+<meta property="og:description" content="Trim spaces at the start and end of every line, collapse repeated spaces, remove blank lines and convert tabs. Free online whitespace cleaner.">
+<meta property="og:url" content="https://hjtrading1001.github.io/webtools/tools/trim-whitespace.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2f4ed8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../assets/i18n.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/tools/trim-whitespace.js" defer></script>
+</head>
+<body data-lang="en">
+<a class="skip" href="#main" data-i18n="Skip to content">Skip to content</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">&#9881;</span>
+      <span class="brand-name" data-i18n="Free Web Tools">Free Web Tools</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation" data-i18n-aria-label="Main navigation">
+      <a href="../index.html" data-i18n="All tools">All tools</a>
+      <a href="../tools/text-counter.html" data-i18n="Text">Text</a>
+      <a href="../tools/image-compressor.html" data-i18n="Images">Images</a>
+      <a href="../tools/qr-code.html" data-i18n="Generators">Generators</a>
+      <a href="../tools/percentage-calculator.html" data-i18n="Calculators">Calculators</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language" data-i18n-aria-label="Language">
+      <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-btn" data-lang-btn="ko" aria-pressed="false" lang="ko">한국어</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html" data-i18n="All tools">All tools</a> / <span data-i18n="Trim Whitespace">Trim Whitespace</span></nav>
+<h1 data-i18n="Trim Whitespace">Trim Whitespace</h1>
+<p class="lede" data-i18n="Clean up text copied from a PDF, spreadsheet or email: trim line edges, collapse repeated spaces, drop blank lines and turn tabs into spaces.">Clean up text copied from a PDF, spreadsheet or email: trim line edges, collapse repeated spaces, drop blank lines and turn tabs into spaces.</p>
+<div class="tool">
+
+<div class="field">
+  <label for="tw-input" data-i18n="Text to clean">Text to clean</label>
+  <textarea id="tw-input" class="textarea" rows="9" spellcheck="false"
+    placeholder="Paste text with extra spaces, tabs or blank lines…"
+    data-i18n-placeholder="Paste text with extra spaces, tabs or blank lines…"></textarea>
+</div>
+
+<div class="panel mt2">
+  <p class="panel-title" data-i18n="What to remove">What to remove</p>
+  <div class="grid2">
+    <label class="check"><input type="checkbox" id="tw-trim" checked> <span data-i18n="Spaces at the start and end of each line">Spaces at the start and end of each line</span></label>
+    <label class="check"><input type="checkbox" id="tw-collapse" checked> <span data-i18n="Repeated spaces (keep one)">Repeated spaces (keep one)</span></label>
+    <label class="check"><input type="checkbox" id="tw-blank" checked> <span data-i18n="Empty and whitespace-only lines">Empty and whitespace-only lines</span></label>
+    <label class="check"><input type="checkbox" id="tw-tabs" checked> <span data-i18n="Tab characters (convert to a space)">Tab characters (convert to a space)</span></label>
+    <label class="check"><input type="checkbox" id="tw-all"> <span data-i18n="Every space (join the text)">Every space (join the text)</span></label>
+    <label class="check"><input type="checkbox" id="tw-nbsp"> <span data-i18n="Non-breaking spaces">Non-breaking spaces</span></label>
+  </div>
+</div>
+
+<div class="field mt2">
+  <label for="tw-output" data-i18n="Result">Result</label>
+  <textarea id="tw-output" class="textarea" rows="9" readonly spellcheck="false"></textarea>
+</div>
+<div class="row mt1">
+  <button type="button" class="btn sm" id="tw-copy" data-i18n="Copy result">Copy result</button>
+  <button type="button" class="btn sm" id="tw-download" data-i18n="Download .txt">Download .txt</button>
+</div>
+<div class="stats mt2">
+  <div class="stat"><p class="stat-k" data-i18n="Characters before">Characters before</p><p class="stat-v" id="tw-before">0</p></div>
+  <div class="stat"><p class="stat-k" data-i18n="Characters after">Characters after</p><p class="stat-v" id="tw-after">0</p></div>
+  <div class="stat"><p class="stat-k" data-i18n="Characters removed">Characters removed</p><p class="stat-v" id="tw-removed">0</p></div>
+</div>
+
+</div>
+<section class="about">
+  <h2 data-i18n="About this tool">About this tool</h2>
+  <p data-i18n="Text pasted from documents often carries invisible extra spaces, tabs and non-breaking spaces. Each option targets one kind of whitespace, so you can fix only what is wrong with your text without disturbing its layout.">Text pasted from documents often carries invisible extra spaces, tabs and non-breaking spaces. Each option targets one kind of whitespace, so you can fix only what is wrong with your text without disturbing its layout.</p>
+  <p data-i18n="The counters show how many characters were removed. Tick “Every space” to join wrapped lines into one continuous string — handy for cleaning text before pasting it into a field that does not allow line breaks.">The counters show how many characters were removed. Tick “Every space” to join wrapped lines into one continuous string — handy for cleaning text before pasting it into a field that does not allow line breaks.</p>
+</section>
+
+<aside class="related mt2">
+  <h2 class="sec-head" data-i18n="Related tools">Related tools</h2>
+  <div class="tools-grid">
+<a class="card" href="../tools/remove-duplicates.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="12" height="14" rx="2"/><path d="M16 21H6a2 2 0 0 1-2-2V7"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="Remove Duplicate Lines">Remove Duplicate Lines</p>
+    <p class="card-d" data-i18n="Delete repeated lines and keep the first occurrence.">Delete repeated lines and keep the first occurrence.</p>
+  </div>
+</a>
+<a class="card" href="../tools/sort-lines.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5"/><path d="M13 7h7M13 12h5M13 17h3"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="Sort Lines">Sort Lines</p>
+    <p class="card-d" data-i18n="Sort lines alphabetically, numerically, by length or at random.">Sort lines alphabetically, numerically, by length or at random.</p>
+  </div>
+</a>
+<a class="card" href="../tools/case-converter.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 8 7l4 10M5.5 13.5h5"/><circle cx="17" cy="13" r="3.2"/><path d="M20.2 9.8v6.4"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="Case Converter">Case Converter</p>
+    <p class="card-d" data-i18n="Switch text between UPPER, lower, Title, camelCase and more.">Switch text between UPPER, lower, Title, camelCase and more.</p>
+  </div>
+</a>
+  </div>
+</aside>
+
+<!-- ADSENSE SLOT (in-page)
+     After AdSense approval, replace this comment with a responsive unit, e.g.
+     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX"
+          data-ad-slot="0000000000" data-ad-format="auto"
+          data-full-width-responsive="true"></ins>
+     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+-->
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-links">
+      <a href="../index.html" data-i18n="All tools">All tools</a>
+      <a href="../tools/text-counter.html" data-i18n="Character counter">Character counter</a>
+      <a href="../tools/image-compressor.html" data-i18n="Image compressor">Image compressor</a>
+      <a href="../tools/qr-code.html" data-i18n="QR code generator">QR code generator</a>
+      <a href="../tools/password-generator.html" data-i18n="Password generator">Password generator</a>
+      <a href="../privacy.html" data-i18n="Privacy">Privacy</a>
+    </div>
+    <p class="disclaimer" data-i18n="Free Web Tools is a free collection of browser-based utilities. Everything runs on your device — your text, images and PDFs are never uploaded. Results are provided as-is; double-check anything important. The site may show ads to cover its running costs.">Free Web Tools is a free collection of browser-based utilities. Everything runs on your device — your text, images and PDFs are never uploaded. Results are provided as-is; double-check anything important. The site may show ads to cover its running costs.</p>
+    <p class="ftr-copy">&copy; 2026 Free Web Tools &middot; <a href="../privacy.html" data-i18n="Privacy">Privacy</a></p>
+    <!-- ADSENSE SLOT (footer)
+         Replace everything inside this comment with the AdSense unit after approval, e.g.
+         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX"
+              data-ad-slot="0000000000" data-ad-format="auto"
+              data-full-width-responsive="true"></ins>
+         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+  </div>
+</footer>
+</body>
+</html>

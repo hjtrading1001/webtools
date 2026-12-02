@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Compressor — Compress JPG, PNG & WebP Free</title>
+<meta name="description" content="Compress JPG, PNG and WebP images in your browser. Resize, adjust quality or hit a target file size, then download. No uploads, no sign-up.">
+<link rel="canonical" href="https://hjtrading1001.github.io/webtools/tools/image-compressor.html">
+<link rel="alternate" hreflang="en" href="https://hjtrading1001.github.io/webtools/tools/image-compressor.html?lang=en">
+<link rel="alternate" hreflang="ko" href="https://hjtrading1001.github.io/webtools/tools/image-compressor.html?lang=ko">
+<link rel="alternate" hreflang="x-default" href="https://hjtrading1001.github.io/webtools/tools/image-compressor.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Web Tools">
+<meta property="og:title" content="Image Compressor — Compress JPG, PNG & WebP Free">
+<meta property="og:description" content="Compress JPG, PNG and WebP images in your browser. Resize, adjust quality or hit a target file size, then download. No uploads, no sign-up.">
+<meta property="og:url" content="https://hjtrading1001.github.io/webtools/tools/image-compressor.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2f4ed8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../assets/i18n.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/tools/image-compressor.js" defer></script>
+</head>
+<body data-lang="en">
+<a class="skip" href="#main" data-i18n="Skip to content">Skip to content</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">&#9881;</span>
+      <span class="brand-name" data-i18n="Free Web Tools">Free Web Tools</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation" data-i18n-aria-label="Main navigation">
+      <a href="../index.html" data-i18n="All tools">All tools</a>
+      <a href="../tools/text-counter.html" data-i18n="Text">Text</a>
+      <a href="../tools/image-compressor.html" data-i18n="Images">Images</a>
+      <a href="../tools/qr-code.html" data-i18n="Generators">Generators</a>
+      <a href="../tools/percentage-calculator.html" data-i18n="Calculators">Calculators</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language" data-i18n-aria-label="Language">
+      <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-btn" data-lang-btn="ko" aria-pressed="false" lang="ko">한국어</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html" data-i18n="All tools">All tools</a> / <span data-i18n="Image Compressor">Image Compressor</span></nav>
+<h1 data-i18n="Image Compressor">Image Compressor</h1>
+<p class="lede" data-i18n="Make photos and screenshots smaller before you upload or email them. Choose a format, quality and size limit — the file never leaves your device.">Make photos and screenshots smaller before you upload or email them. Choose a format, quality and size limit — the file never leaves your device.</p>
+<div class="tool">
+
+<div class="drop" id="ic-drop" role="button" tabindex="0" aria-describedby="ic-drophint">
+  <strong data-i18n="Drop an image here, or click to choose">Drop an image here, or click to choose</strong>
+  <span id="ic-drophint" data-i18n="JPG, PNG, WebP or GIF · the file stays on your device">JPG, PNG, WebP or GIF · the file stays on your device</span>
+  <input type="file" id="ic-file" class="hidden" accept="image/*">
+</div>
+
+<div class="panel mt2 hidden" id="ic-controls">
+  <div class="grid2">
+    <div class="field">
+      <label for="ic-format" data-i18n="Output format">Output format</label>
+      <select id="ic-format" class="select">
+        <option value="image/jpeg">JPEG</option>
+        <option value="image/webp">WebP</option>
+        <option value="image/png">PNG (lossless)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="ic-quality" data-i18n="Quality">Quality</label>
+      <div class="range-row">
+        <input type="range" id="ic-quality" class="range" min="20" max="100" value="80" step="1">
+        <output id="ic-quality-out">80%</output>
+      </div>
+    </div>
+    <div class="field">
+      <label for="ic-maxw" data-i18n="Maximum width (px)">Maximum width (px)</label>
+      <input type="number" id="ic-maxw" class="input" min="16" step="1" placeholder="Keep original size">
+    </div>
+    <div class="field">
+      <label for="ic-target" data-i18n="Target file size (KB, optional)">Target file size (KB, optional)</label>
+      <input type="number" id="ic-target" class="input" min="3" step="1" placeholder="e.g. 200">
+    </div>
+  </div>
+  <div class="row mt2">
+    <button type="button" class="btn primary" id="ic-run" data-i18n="Compress image">Compress image</button>
+    <button type="button" class="btn" id="ic-reset" data-i18n="Choose another image">Choose another image</button>
+  </div>
+  <p class="err-text mt1 hidden" id="ic-error"></p>
+</div>
+
+<div class="panel mt2 hidden" id="ic-result">
+  <div class="grid2">
+    <div class="center"><img id="ic-preview" class="preview-img" alt="" data-i18n-alt="Preview of the compressed image"></div>
+    <div>
+      <div class="stats">
+        <div class="stat"><p class="stat-k" data-i18n="Original size">Original size</p><p class="stat-v" id="ic-orig">—</p></div>
+        <div class="stat"><p class="stat-k" data-i18n="New size">New size</p><p class="stat-v" id="ic-size">—</p></div>
+        <div class="stat"><p class="stat-k" data-i18n="Saved">Saved</p><p class="stat-v" id="ic-saved">—</p></div>
+        <div class="stat"><p class="stat-k" data-i18n="Dimensions">Dimensions</p><p class="stat-v" id="ic-dims">—</p></div>
+      </div>
+      <button type="button" class="btn primary wide mt2" id="ic-download" data-i18n="Download image">Download image</button>
+    </div>
+  </div>
+</div>
+
+</div>
+<section class="about">
+  <h2 data-i18n="About this tool">About this tool</h2>
+  <p data-i18n="The image is redrawn on an HTML canvas and re-encoded by your browser, which is the same compression your device uses when it saves a photo. JPEG and WebP are lossy; PNG keeps every pixel but is often larger than a photo needs to be.">The image is redrawn on an HTML canvas and re-encoded by your browser, which is the same compression your device uses when it saves a photo. JPEG and WebP are lossy; PNG keeps every pixel but is often larger than a photo needs to be.</p>
+  <p data-i18n="Set a maximum width to shrink huge camera images for the web, or enter a target file size and the compressor will search for the highest quality that still fits. The reduction percentage is shown so you can judge the result before downloading.">Set a maximum width to shrink huge camera images for the web, or enter a target file size and the compressor will search for the highest quality that still fits. The reduction percentage is shown so you can judge the result before downloading.</p>
+</section>
+
+<aside class="related mt2">
+  <h2 class="sec-head" data-i18n="Related tools">Related tools</h2>
+  <div class="tools-grid">
+<a class="card" href="../tools/image-converter.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="Image Converter">Image Converter</p>
+    <p class="card-d" data-i18n="Convert images between JPG, PNG and WebP in your browser.">Convert images between JPG, PNG and WebP in your browser.</p>
+  </div>
+</a>
+<a class="card" href="../tools/base64.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 5 12l4 8M15 4l4 8-4 8"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="Base64 Encoder &amp; Decoder">Base64 Encoder & Decoder</p>
+    <p class="card-d" data-i18n="Encode text or files to Base64 and decode them back.">Encode text or files to Base64 and decode them back.</p>
+  </div>
+</a>
+<a class="card" href="../tools/pdf-merge.html">
+  <span class="card-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg></span>
+  <div class="card-body">
+    <p class="card-t" data-i18n="PDF Merge">PDF Merge</p>
+    <p class="card-d" data-i18n="Combine several PDF files into one document.">Combine several PDF files into one document.</p>
+  </div>
+</a>
+  </div>
+</aside>
+
+<!-- ADSENSE SLOT (in-page)
+     After AdSense approval, replace this comment with a responsive unit, e.g.
+     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX"
+          data-ad-slot="0000000000" data-ad-format="auto"
+          data-full-width-responsive="true"></ins>
+     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+-->
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-links">
+      <a href="../index.html" data-i18n="All tools">All tools</a>
+      <a href="../tools/text-counter.html" data-i18n="Character counter">Character counter</a>
+      <a href="../tools/image-compressor.html" data-i18n="Image compressor">Image compressor</a>
+      <a href="../tools/qr-code.html" data-i18n="QR code generator">QR code generator</a>
+      <a href="../tools/password-generator.html" data-i18n="Password generator">Password generator</a>
+      <a href="../privacy.html" data-i18n="Privacy">Privacy</a>
+    </div>
+    <p class="disclaimer" data-i18n="Free Web Tools is a free collection of browser-based utilities. Everything runs on your device — your text, images and PDFs are never uploaded. Results are provided as-is; double-check anything important. The site may show ads to cover its running costs.">Free Web Tools is a free collection of browser-based utilities. Everything runs on your device — your text, images and PDFs are never uploaded. Results are provided as-is; double-check anything important. The site may show ads to cover its running costs.</p>
+    <p class="ftr-copy">&copy; 2026 Free Web Tools &middot; <a href="../privacy.html" data-i18n="Privacy">Privacy</a></p>
+    <!-- ADSENSE SLOT (footer)
+         Replace everything inside this comment with the AdSense unit after approval, e.g.
+         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX"
+              data-ad-slot="0000000000" data-ad-format="auto"
+              data-full-width-responsive="true"></ins>
+         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+  </div>
+</footer>
+</body>
+</html>
